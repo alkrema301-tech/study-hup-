@@ -1,14 +1,213 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111214"><meta name="description" content="منصة STUDY HUB لطلاب الجامعات الحكومية العراقية"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><title>STUDY HUB</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="logo"><span>S</span><div><b>STUDY HUB</b><small>منصتك الجامعية</small></div></div><button id="logout" class="ghost hide">خروج</button></header>
-<main>
-<section id="auth" class="authbox"><div class="tag">منصة طلاب الجامعات الحكومية العراقية</div><h1>دراستك، <i>بمكان واحد.</i></h1><p>ملازم وامتحانات وتنظيم دراسي بواجهة واحدة.</p><div class="tabs"><button class="tab active" data-auth="login">تسجيل الدخول</button><button class="tab" data-auth="register">إنشاء حساب</button></div>
-<form id="authForm"><div id="nameWrap" class="hide"><label>الاسم<input name="name" autocomplete="name"></label></div><label>البريد الإلكتروني<input name="email" type="email" required autocomplete="email"></label><label>كلمة المرور<input name="password" type="password" minlength="10" required autocomplete="current-password"></label><button class="primary">دخول</button></form><p class="hint">كلمة المرور يجب أن تكون 10 أحرف على الأقل عند إنشاء الحساب.</p></section>
-<section id="app" class="hide"><div class="welcome"><span class="tag">STUDY HUB</span><h1 id="hello">أهلاً بك</h1><p>تابع موادك وامتحاناتك من مكان واحد.</p></div><nav><button class="nav active" data-page="home">الرئيسية</button><button class="nav" data-page="materials">الملازم</button><button class="nav" data-page="exams">الامتحانات</button><button class="nav" data-page="profile">حسابي</button><button class="nav hide" id="adminNav" data-page="admin">الإدارة</button></nav>
-<div id="homePage" class="page"><h2>أقسام المنصة</h2><div class="cards"><button data-open="materials"><b>▤ الملازم</b><small>ملازم ومحاضرات PDF</small></button><button data-open="exams"><b>✓ الامتحانات</b><small>اختبارات ونتائج فورية</small></button></div><h2>آخر الإعلانات</h2><div id="announcements" class="stack"></div></div>
-<div id="materialsPage" class="page hide"><h2>مكتبة الملازم</h2><p class="muted">المحتوى الذي تنشره إدارة المنصة.</p><div id="materials" class="stack"></div></div>
-<div id="examsPage" class="page hide"><h2>الامتحانات</h2><div id="exams" class="stack"></div><div id="quiz" class="panel hide"></div></div>
-<div id="profilePage" class="page hide"><h2>بيانات الطالب</h2><form id="profileForm" class="panel"><label>الاسم<input name="name" required></label><label>الجامعة الحكومية<input name="university"></label><label>الكلية<input name="college"></label><label>القسم<input name="department"></label><label>المرحلة<select name="stage"><option value="">اختر المرحلة</option><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option><option>الخامسة</option><option>السادسة</option></select></label><button class="primary">حفظ البيانات</button></form></div>
-<div id="adminPage" class="page hide"><h2>لوحة الإدارة</h2><div id="stats" class="cards"></div><div class="panel"><h3>نشر ملزمة PDF</h3><form id="materialForm"><label>عنوان الملزمة<input name="title" required></label><label>الوصف<input name="description"></label><label>الجامعة<input name="university"></label><label>الكلية<input name="college"></label><label>القسم<input name="department"></label><label>المرحلة<input name="stage"></label><label>المادة<input name="subject"></label><label>ملف PDF<input type="file" name="pdf" accept="application/pdf,.pdf" required></label><button class="primary">رفع الملزمة</button></form></div>
-<div class="panel"><h3>إضافة امتحان</h3><form id="examForm"><label>عنوان الامتحان<input name="title" required></label><label>الوصف<input name="description"></label><label>الجامعة<input name="university"></label><label>الكلية<input name="college"></label><label>القسم<input name="department"></label><label>المرحلة<input name="stage"></label><label>الأسئلة بصيغة JSON<textarea name="questions" rows="8" dir="ltr" placeholder='[{"question":"2+2؟","options":["3","4","5"],"correct":1}]' required></textarea></label><button class="primary">نشر الامتحان</button></form></div>
-<div class="panel"><h3>إعلان جديد</h3><form id="announcementForm"><label>العنوان<input name="title" required></label><label>النص<textarea name="body" required></textarea></label><button class="primary">نشر الإعلان</button></form></div></div>
-</section></main><div id="toast"></div><script src="app.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<meta name="description" content="منصة STUDY HUB لطلاب الجامعات الحكومية العراقية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>STUDY HUB</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header>
+  <div class="logo">
+    <span>S</span>
+    <div>
+      <b>STUDY HUB</b>
+      <small>منصتك الجامعية</small>
+    </div>
+  </div>
+  <button id="logout" class="ghost hide">خروج</button>
+</header><main><section id="auth" class="authbox">
+  <div class="tag">منصة طلاب الجامعات الحكومية العراقية</div>
+  <h1>دراستك، <i>بمكان واحد.</i></h1>
+  <p>ملازم وامتحانات وتنظيم دراسي بواجهة واحدة.</p>  <div class="tabs">
+    <button class="tab active" data-auth="login">تسجيل الدخول</button>
+    <button class="tab" data-auth="register">إنشاء حساب</button>
+  </div>  <form id="authForm">
+    <div id="nameWrap" class="hide">
+      <label>الاسم
+        <input name="name" autocomplete="name">
+      </label>
+    </div><label>البريد الإلكتروني
+  <input name="email" type="email" required autocomplete="email">
+</label>
+
+<label>كلمة المرور
+  <input name="password" type="password" minlength="10" required autocomplete="current-password">
+</label>
+
+<button class="primary" type="submit">دخول</button>
+
+  </form>  <p class="hint">كلمة المرور يجب أن تكون 10 أحرف على الأقل عند إنشاء الحساب.</p>
+</section><section id="app" class="hide">  <div class="welcome">
+    <span class="tag">STUDY HUB</span>
+    <h1 id="hello">أهلاً بك</h1>
+    <p>تابع موادك وامتحاناتك من مكان واحد.</p>
+  </div>  <nav>
+    <button class="nav active" data-page="home">الرئيسية</button>
+    <button class="nav" data-page="materials">الملازم</button>
+    <button class="nav" data-page="exams">الامتحانات</button>
+    <button class="nav" data-page="profile">حسابي</button>
+    <button class="nav hide" id="adminNav" data-page="admin">الإدارة</button>
+  </nav>  <div id="homePage" class="page">
+    <h2>أقسام المنصة</h2><div class="cards">
+  <button data-open="materials">
+    <b>▤ الملازم</b>
+    <small>ملازم ومحاضرات PDF</small>
+  </button>
+
+  <button data-open="exams">
+    <b>✓ الامتحانات</b>
+    <small>اختبارات ونتائج فورية</small>
+  </button>
+</div>
+
+<h2>آخر الإعلانات</h2>
+<div id="announcements" class="stack"></div>
+
+  </div>  <div id="materialsPage" class="page hide">
+    <h2>مكتبة الملازم</h2>
+    <p class="muted">المحتوى الذي تنشره إدارة المنصة.</p>
+    <div id="materials" class="stack"></div>
+  </div>  <div id="examsPage" class="page hide">
+    <h2>الامتحانات</h2>
+    <div id="exams" class="stack"></div>
+    <div id="quiz" class="panel hide"></div>
+  </div>  <div id="profilePage" class="page hide">
+    <h2>بيانات الطالب</h2><form id="profileForm" class="panel">
+  <label>الاسم
+    <input name="name" required>
+  </label>
+
+  <label>الجامعة الحكومية
+    <input name="university">
+  </label>
+
+  <label>الكلية
+    <input name="college">
+  </label>
+
+  <label>القسم
+    <input name="department">
+  </label>
+
+  <label>المرحلة
+    <select name="stage">
+      <option value="">اختر المرحلة</option>
+      <option>الأولى</option>
+      <option>الثانية</option>
+      <option>الثالثة</option>
+      <option>الرابعة</option>
+      <option>الخامسة</option>
+      <option>السادسة</option>
+    </select>
+  </label>
+
+  <button class="primary">حفظ البيانات</button>
+</form>
+
+  </div>  <div id="adminPage" class="page hide">
+    <h2>لوحة الإدارة</h2>
+    <div id="stats" class="cards"></div><div class="panel">
+  <h3>نشر ملزمة PDF</h3>
+
+  <form id="materialForm">
+    <label>عنوان الملزمة
+      <input name="title" required>
+    </label>
+
+    <label>الوصف
+      <input name="description">
+    </label>
+
+    <label>الجامعة
+      <input name="university">
+    </label>
+
+    <label>الكلية
+      <input name="college">
+    </label>
+
+    <label>القسم
+      <input name="department">
+    </label>
+
+    <label>المرحلة
+      <input name="stage">
+    </label>
+
+    <label>المادة
+      <input name="subject">
+    </label>
+
+    <label>ملف PDF
+      <input type="file" name="pdf" accept="application/pdf,.pdf" required>
+    </label>
+
+    <button class="primary">رفع الملزمة</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>إضافة امتحان</h3>
+
+  <form id="examForm">
+    <label>عنوان الامتحان
+      <input name="title" required>
+    </label>
+
+    <label>الوصف
+      <input name="description">
+    </label>
+
+    <label>الجامعة
+      <input name="university">
+    </label>
+
+    <label>الكلية
+      <input name="college">
+    </label>
+
+    <label>القسم
+      <input name="department">
+    </label>
+
+    <label>المرحلة
+      <input name="stage">
+    </label>
+
+    <label>الأسئلة بصيغة JSON
+      <textarea name="questions" rows="8" dir="ltr"
+      placeholder='[{"question":"2+2؟","options":["3","4","5"],"correct":1}]'
+      required></textarea>
+    </label>
+
+    <button class="primary">نشر الامتحان</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>إعلان جديد</h3>
+
+  <form id="announcementForm">
+    <label>العنوان
+      <input name="title" required>
+    </label>
+
+    <label>النص
+      <textarea name="body" required></textarea>
+    </label>
+
+    <button class="primary">نشر الإعلان</button>
+  </form>
+</div>
+
+  </div></section>
+</main><div id="toast"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+</script></body>
+</html>
